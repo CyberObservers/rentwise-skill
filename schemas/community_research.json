@@ -1,0 +1,92 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "CommunityResearch",
+  "description": "Intermediate structured data the agent assembles before rendering the HTML report. One object per neighborhood.",
+  "type": "object",
+  "required": ["name", "city", "state", "lat", "lng", "researched_at", "dimensions", "pois", "reviews"],
+  "properties": {
+    "name": {"type": "string", "description": "Neighborhood name as the user would say it"},
+    "city": {"type": "string"},
+    "state": {"type": "string", "description": "Two-letter US state code"},
+    "lat": {"type": "number"},
+    "lng": {"type": "number"},
+    "researched_at": {"type": "string", "format": "date", "description": "ISO date the research was performed"},
+    "summary": {"type": "string", "description": "1-2 sentence neutral overview of the neighborhood"},
+    "dimensions": {
+      "type": "object",
+      "required": ["safety", "transit", "convenience", "parking", "environment"],
+      "properties": {
+        "safety": {"$ref": "#/definitions/Dimension"},
+        "transit": {"$ref": "#/definitions/Dimension"},
+        "convenience": {"$ref": "#/definitions/Dimension"},
+        "parking": {"$ref": "#/definitions/Dimension"},
+        "environment": {"$ref": "#/definitions/Dimension"}
+      }
+    },
+    "pois": {
+      "type": "array",
+      "description": "Map markers for the Leaflet block. 0-12 items. Skip if no reliable coords.",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "lat", "lng"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"type": "string", "description": "grocery | transit | park | school | landmark"},
+          "lat": {"type": "number"},
+          "lng": {"type": "number"}
+        }
+      }
+    },
+    "reviews": {
+      "type": "object",
+      "required": ["topics", "quotes"],
+      "properties": {
+        "topics": {
+          "type": "array",
+          "description": "8-12 topic tags surfaced in resident commentary, with frequency",
+          "items": {
+            "type": "object",
+            "required": ["label", "count"],
+            "properties": {
+              "label": {"type": "string"},
+              "count": {"type": "integer"}
+            }
+          }
+        },
+        "quotes": {
+          "type": "array",
+          "description": "5-10 short verbatim quotes from residents with attribution",
+          "items": {
+            "type": "object",
+            "required": ["text", "source", "url"],
+            "properties": {
+              "text": {"type": "string", "maxLength": 280},
+              "source": {"type": "string", "description": "Reddit | YouTube | Niche | Yelp | other"},
+              "url": {"type": "string"}
+            }
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Dimension": {
+      "type": "object",
+      "required": ["score", "confidence", "evidence", "sources"],
+      "properties": {
+        "score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "confidence": {"enum": ["low", "medium", "high"]},
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {"type": "string", "description": "One short fact, ideally with inline source attribution"}
+        },
+        "sources": {
+          "type": "array",
+          "items": {"type": "string", "format": "uri"}
+        }
+      }
+    }
+  }
+}

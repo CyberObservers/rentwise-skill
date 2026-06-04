@@ -1,0 +1,276 @@
+/*
+ * RentWise skill report stylesheet.
+ *
+ * Design tokens below are transcribed from the React frontend so generated
+ * reports feel like a continuation of the wizard, not a separate product.
+ *
+ * Sync sources (in repo `rentwise-frontend/`):
+ *   - createTheme palette/typography/shape: src/App.tsx, ~line 61
+ *   - per-dimension color palette (solid/soft/text/border): src/types.ts, ~line 35
+ *
+ * If you update the frontend palette, update this :root block to match.
+ */
+
+:root {
+  /* Surfaces */
+  --bg: #F3F5FA;
+  --surface: #FFFFFF;
+  --text: #101828;
+  --muted: #666666;
+  --border: rgba(15, 23, 42, 0.08);
+
+  /* Brand */
+  --primary: #0B5FFF;
+  --success: #009D77;
+  --warn: #E67E3A;
+  --error: #E24B4A;
+
+  /* Per-dimension palette (solid + soft + text), mirrors rentwise-frontend types.ts */
+  --safety:        #5865F2;
+  --safety-soft:   #EEF0FF;
+  --safety-text:   #3F4CD4;
+
+  --transit:       #1FA67A;
+  --transit-soft:  #E8F8F1;
+  --transit-text:  #147B59;
+
+  --convenience:      #E67E3A;
+  --convenience-soft: #FFF2E8;
+  --convenience-text: #B85A22;
+
+  --parking:       #3A84E8;
+  --parking-soft:  #EAF3FF;
+  --parking-text:  #2B67BB;
+
+  --environment:      #7BAA47;
+  --environment-soft: #F0F7E8;
+  --environment-text: #5D7B2F;
+
+  /* Confidence palette (semantic, not dimension-bound) */
+  --conf-high-bg:    #E0F5EE;
+  --conf-high-text:  #009D77;
+  --conf-high-bd:    #B6E1CF;
+  --conf-med-bg:     #FBF3E6;
+  --conf-med-text:   #B85A22;
+  --conf-med-bd:     #F0D9B3;
+  --conf-low-bg:     #FCE8E7;
+  --conf-low-text:   #C9302C;
+  --conf-low-bd:     #F0B8B8;
+
+  /* Shape */
+  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-pill: 999px;
+
+  /* Elevation */
+  --shadow-soft: 0 10px 30px rgba(15, 23, 42, 0.05);
+  --shadow-md:   0 18px 48px rgba(15, 23, 42, 0.07);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Manrope', 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.report {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 28px 80px;
+}
+
+header.report-head h1 {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  margin: 0 0 6px;
+}
+
+header.report-head .subtitle {
+  color: var(--muted);
+  margin: 0 0 4px;
+  font-size: 15px;
+}
+
+header.report-head .summary {
+  margin: 18px 0 0;
+  font-size: 16px;
+  color: #2a2a2a;
+}
+
+section { margin-top: 36px; }
+
+h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  margin: 0 0 14px;
+}
+
+/* Map container — borrows the soft elevation of a frontend Card */
+.map-block #map {
+  height: 380px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+}
+
+/* Dimension grid (Mode A and the per-candidate deepdive in Mode B) */
+.dimensions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .dimensions { grid-template-columns: 1fr 1fr; }
+}
+
+.dim-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 18px 20px 16px;
+}
+
+.dim-card header {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.dim-card h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  text-transform: capitalize;
+  flex: 0 0 auto;
+}
+
+.dim-card .score {
+  margin-left: auto;
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.4px;
+}
+
+/* Confidence chip — matches frontend outlined-chip vocabulary */
+.dim-card .confidence {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.confidence.conf-high   { color: var(--conf-high-text); background: var(--conf-high-bg); border-color: var(--conf-high-bd); }
+.confidence.conf-medium { color: var(--conf-med-text);  background: var(--conf-med-bg);  border-color: var(--conf-med-bd); }
+.confidence.conf-low    { color: var(--conf-low-text);  background: var(--conf-low-bg);  border-color: var(--conf-low-bd); }
+
+/* Score bar — track style mirrors frontend Dashboard.tsx */
+.dim-card .bar {
+  height: 10px;
+  background: #D9DDE5;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  margin: 4px 0 14px;
+}
+.dim-card .bar-fill {
+  height: 100%;
+  border-radius: var(--radius-pill);
+}
+.dim-safety      .bar-fill { background: var(--safety); }
+.dim-transit     .bar-fill { background: var(--transit); }
+.dim-convenience .bar-fill { background: var(--convenience); }
+.dim-parking     .bar-fill { background: var(--parking); }
+.dim-environment .bar-fill { background: var(--environment); }
+
+.dim-card ul.evidence {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 14px;
+  color: #2a2a2a;
+}
+.dim-card ul.evidence li { margin-bottom: 4px; }
+
+.dim-card details.sources {
+  font-size: 13px;
+  color: var(--muted);
+}
+.dim-card details.sources summary { cursor: pointer; padding: 4px 0; }
+.dim-card details.sources ul { margin: 6px 0 0; padding-left: 18px; }
+.dim-card details.sources a {
+  color: var(--muted);
+  word-break: break-all;
+}
+
+/* Reviews section */
+.reviews .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.tag {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: #EEF0F6;
+  font-size: 13px;
+  color: var(--text);
+  font-weight: 600;
+}
+.tag .count {
+  color: var(--muted);
+  margin-left: 4px;
+  font-weight: 500;
+}
+
+.quotes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 720px) {
+  .quotes { grid-template-columns: 1fr 1fr; }
+}
+.quotes li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--success);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-soft);
+}
+.quotes blockquote {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #2a2a2a;
+}
+.quotes cite {
+  font-size: 12px;
+  color: var(--muted);
+  font-style: normal;
+}
+.quotes cite a { color: var(--muted); text-decoration: none; }
+.quotes cite a:hover { text-decoration: underline; }
+
+footer.report-foot {
+  margin-top: 48px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted);
+}
